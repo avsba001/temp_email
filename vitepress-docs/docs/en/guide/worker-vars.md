@@ -198,6 +198,7 @@ When `ADMIN_API_IP_WHITELIST` is unset or empty, source IPs are not restricted. 
 
 | Variable Name        | Type      | Required | Description                                                                 | Default / When unset | Example |
 | -------------------- | --------- | -------- | --------------------------------------------------------------------------- | -------------------- | ------- |
+| `TELEGRAM_WEBHOOK_SECRET` | Secret | No | Authenticates Telegram webhook deliveries. Leave unset for legacy setups. [Telegram](./feature/telegram.md#webhook-authentication) | — | — |
 | `TG_MAX_ADDRESS`     | Number    | No       | Maximum number of mailboxes that can be bound to the Telegram Bot           | `5`                  | `5`     |
 | `TG_BOT_INFO`        | Text      | No       | Predefined Bot info can reduce webhook latency                              | Empty; queried at runtime | `{}` |
 | `TG_ALLOW_USER_LANG` | Text/JSON | No       | Allow users to switch language via `/lang` command                          | `false`              | `true`  |
@@ -231,7 +232,7 @@ Admin or `SUBDOMAIN_FORWARD_ADDRESS_LIST` rules targeting addresses under domain
 >
 > Domain, sender and recipient filters must all match; empty filters are ignored. Regex matching is case-insensitive against the full envelope address, not MIME headers. For example, `{"domains":["example.com"],"forward":"admin@example.com","recipientPatterns":["^[^@]*admin[^@]*@"]}` routes recipients containing `admin` to the internal admin mailbox. Disable “Block receive unknown address email” if the original recipient is not a registered mailbox. Existing rejection, forwarding and deletion behavior is unchanged; no database migration is required.
 >
-> Regex pattern max length is 200 characters to prevent ReDoS attacks
+> The forwarding pattern limit is 200 characters. Review regular expressions for expensive backtracking; the length limit alone does not prevent ReDoS.
 >
 > ```toml
 > SUBDOMAIN_FORWARD_ADDRESS_LIST = """
